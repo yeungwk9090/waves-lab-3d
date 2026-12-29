@@ -1083,7 +1083,8 @@ function updateCameraUI(mode, preset) {
   quick2dBtn.classList.toggle('active', is2D);
 
   const viewPlaneEn = preset.view2D === 'top' ? 'Top-Down' : 'Side View';
-  cam2dLabel.textContent = translateText(`2D Schematic (${viewPlaneEn})`);
+  cam2dLabel.textContent = '2D';
+  cam2dBtn.title = translateText(`2D Schematic (${viewPlaneEn})`);
   viewBadgeText.textContent = is2D
     ? translateText(`2D Orthographic · ${viewPlaneEn} Wave Diagram`)
     : translateText('3D Lab Perspective · Orbit Active');
@@ -2082,7 +2083,8 @@ function applyStaticTranslations() {
     brandTitle.firstChild.textContent = `${translateText('WAVES LAB')} `;
   }
   const cam3dText = cam3dBtn?.lastChild;
-  if (cam3dText) cam3dText.textContent = ` ${translateText('3D Lab View')}`;
+  if (cam3dText) cam3dText.textContent = ' 3D';
+  if (cam3dBtn) cam3dBtn.title = translateText('3D Lab View');
 
   updateAudioButton();
 
